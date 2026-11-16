@@ -76,5 +76,3 @@ export default function Home() {
   );
 }
 
-
-y h be mera isme page.tsx m project wala y q n run ho rha
