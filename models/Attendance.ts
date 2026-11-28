@@ -1,7 +1,7 @@
 import mongoose, { Schema, Model, Document } from "mongoose";
 
 export interface IAttendanceItem {
-  studentId: mongoose.Types.ObjectId;
+  studentId: string;
   studentName: string;
   rollNumber: string;
   photoUrl?: string;
@@ -12,7 +12,7 @@ export interface IAttendanceItem {
 
 export interface IAttendance extends Document {
   sessionId: string;
-  classId: mongoose.Types.ObjectId;
+  classId: string;
   className: string;
   section: string;
   date: string; // YYYY-MM-DD
@@ -29,7 +29,7 @@ export interface IAttendance extends Document {
 
 const AttendanceItemSchema = new Schema<IAttendanceItem>(
   {
-    studentId: { type: Schema.Types.ObjectId, ref: "Student", required: true },
+    studentId: { type: String, required: true },
     studentName: { type: String, required: true },
     rollNumber: { type: String, required: true },
     photoUrl: { type: String },
@@ -43,7 +43,7 @@ const AttendanceItemSchema = new Schema<IAttendanceItem>(
 const AttendanceSchema = new Schema<IAttendance>(
   {
     sessionId: { type: String, required: true, unique: true },
-    classId: { type: Schema.Types.ObjectId, ref: "Class", required: true },
+    classId: { type: String, required: true },
     className: { type: String, required: true },
     section: { type: String, required: true },
     date: { type: String, required: true },
@@ -59,6 +59,14 @@ const AttendanceSchema = new Schema<IAttendance>(
 );
 
 AttendanceSchema.index({ classId: 1, date: 1 });
+
+const existingAttendanceModel = mongoose.models.Attendance;
+if (
+  existingAttendanceModel &&
+  existingAttendanceModel.schema.path("classId")?.instance !== "String"
+) {
+  mongoose.deleteModel("Attendance");
+}
 
 export const Attendance: Model<IAttendance> =
   mongoose.models.Attendance || mongoose.model<IAttendance>("Attendance", AttendanceSchema);

@@ -1,7 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectToDatabase from "@/lib/db";
 import Attendance from "@/models/Attendance";
-import Class from "@/models/Class";
+
+interface SyncRecordPayload {
+  studentId: string;
+  studentName: string;
+  rollNumber: string;
+  photoUrl?: string;
+  status: "present" | "absent" | "late";
+  confidence?: number;
+  verified?: boolean;
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -30,13 +39,13 @@ export async function POST(req: NextRequest) {
         { sessionId: session.sessionId },
         {
           sessionId: session.sessionId,
-          classId: session.classId,
+          classId: String(session.classId),
           className: session.className,
           section: session.section,
           date: session.date,
           photoUrl: session.photoDataUrl || "",
-          records: session.records.map((r: any) => ({
-            studentId: r.studentId,
+          records: (session.records || []).map((r: SyncRecordPayload) => ({
+            studentId: String(r.studentId),
             studentName: r.studentName,
             rollNumber: r.rollNumber,
             photoUrl: r.photoUrl || "",
@@ -50,7 +59,7 @@ export async function POST(req: NextRequest) {
           syncStatus: "synced",
           syncedAt: new Date(),
         },
-        { upsert: true, new: true, setDefaultsOnInsert: true }
+        { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
       );
 
       syncedCount++;
@@ -61,10 +70,11 @@ export async function POST(req: NextRequest) {
       syncedCount,
       message: `Successfully synchronized ${syncedCount} session(s).`,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Sync API] Error processing sync:", error);
+    const message = error instanceof Error ? error.message : "Failed to sync attendance sessions";
     return NextResponse.json(
-      { error: error.message || "Failed to sync attendance sessions" },
+      { error: message },
       { status: 500 }
     );
   }
