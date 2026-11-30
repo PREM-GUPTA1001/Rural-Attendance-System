@@ -179,10 +179,10 @@ export default function ReportsPage() {
   }
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-screen flex-col lg:flex-row bg-background">
       <Sidebar />
 
-      <main className="min-w-0 flex-1 p-6 md:p-8">
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
         <DashboardHeader />
 
         {/* Title & Export */}
@@ -211,7 +211,7 @@ export default function ReportsPage() {
         {/* Charts Grid */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 mb-8">
           {/* Monthly Trend Chart */}
-          <div className="rounded-xl border border-border bg-surface p-6 shadow-xs">
+          <div className="min-w-0 rounded-xl border border-border bg-surface p-4 sm:p-6 shadow-xs">
             <h3 className="text-base font-bold text-foreground">
               Monthly Attendance Trend
             </h3>
@@ -235,7 +235,7 @@ export default function ReportsPage() {
           </div>
 
           {/* Class-wise Comparison */}
-          <div className="rounded-xl border border-border bg-surface p-6 shadow-xs">
+          <div className="min-w-0 rounded-xl border border-border bg-surface p-4 sm:p-6 shadow-xs">
             <h3 className="text-base font-bold text-foreground">
               Class-wise Attendance Comparison
             </h3>
@@ -261,8 +261,8 @@ export default function ReportsPage() {
         </div>
 
         {/* Low Attendance Alert Table */}
-        <div className="rounded-xl border border-border bg-surface shadow-xs p-6">
-          <div className="flex items-center justify-between mb-4">
+        <div className="rounded-xl border border-border bg-surface shadow-xs p-4 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2 text-danger">
               <AlertTriangle size={20} />
               <h3 className="text-base font-bold text-foreground">

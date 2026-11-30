@@ -29,7 +29,7 @@ export default function RecentAttendance() {
   return (
     <div className="w-full min-w-0 rounded-xl border border-border bg-surface p-6 shadow-xs flex flex-col justify-between">
       <div>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <h2 className="text-lg font-bold text-foreground">
               {t.recentAttendance}
@@ -53,21 +53,21 @@ export default function RecentAttendance() {
         {recentRecords.length > 0 ? (
           <div className="divide-y divide-border">
             {recentRecords.map((item, idx) => (
-              <div key={item.sessionId || idx} className="py-3 flex items-center justify-between">
-                <div>
+              <div key={item.sessionId || idx} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="min-w-0">
                   <h4 className="text-sm font-semibold text-foreground">
                     {item.className} ({language === "hi" ? "वर्ग" : "Sec"} {item.section})
                   </h4>
-                  <p className="text-xs text-muted flex items-center gap-2 mt-0.5">
+                  <p className="text-xs text-muted flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
                     <span>{item.date}</span>
                     <span>•</span>
-                    <span>
+                    <span className="truncate">
                       {language === "hi" ? "द्वारा" : "By"}: {item.takenBy}
                     </span>
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                   <div className="text-right">
                     <p className="text-xs font-semibold text-emerald-700">
                       {item.totalPresent} {t.present}

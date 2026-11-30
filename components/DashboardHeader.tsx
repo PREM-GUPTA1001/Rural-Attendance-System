@@ -88,7 +88,7 @@ export default function DashboardHeader() {
 
   return (
     <>
-      <header className="mb-8 flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
+      <header className="mb-6 lg:mb-8 flex flex-col justify-between gap-3 sm:gap-4 border-b border-border pb-4 sm:pb-5 sm:flex-row sm:items-center">
         <div>
           <p className="text-sm text-muted">{welcomeText}</p>
           <h2 className="mt-1 text-xl font-bold text-foreground flex items-center gap-2">

@@ -473,10 +473,10 @@ export default function AttendanceCapturePage() {
   ).length;
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-screen flex-col lg:flex-row bg-background">
       <Sidebar />
 
-      <main className="min-w-0 flex-1 p-6 md:p-8">
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
         <DashboardHeader />
 
         {/* Back Link & Header */}
@@ -855,7 +855,7 @@ export default function AttendanceCapturePage() {
                   studentsList.map((st) => (
                     <div
                       key={st.studentId}
-                      className="py-3 flex items-center justify-between gap-3 hover:bg-slate-50/70 px-2 rounded-lg transition"
+                      className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-slate-50/70 px-2 rounded-lg transition"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         {/* Student Enrolled Photo */}
@@ -901,7 +901,7 @@ export default function AttendanceCapturePage() {
                       </div>
 
                       {/* Status Toggle Buttons */}
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
                         <button
                           type="button"
                           onClick={() => toggleStudentStatus(st.studentId, "present")}

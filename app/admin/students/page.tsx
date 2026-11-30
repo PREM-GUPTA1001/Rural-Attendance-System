@@ -326,10 +326,10 @@ export default function StudentsManagementPage() {
   });
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-screen flex-col lg:flex-row bg-background">
       <Sidebar />
 
-      <main className="min-w-0 flex-1 p-6 md:p-8">
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
         <DashboardHeader />
 
         {/* Title & Add Student Button */}
@@ -355,24 +355,24 @@ export default function StudentsManagementPage() {
 
         {/* Filter & Search Bar */}
         <div className="mb-6 flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-1.5">
-              <Search size={15} className="text-muted" />
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 w-full sm:w-auto">
+            <div className="flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-1.5 w-full sm:w-auto">
+              <Search size={15} className="text-muted shrink-0" />
               <input
                 type="text"
                 placeholder="Search by name or roll..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-transparent text-xs text-foreground placeholder:text-muted focus:outline-hidden"
+                className="w-full bg-transparent text-xs text-foreground placeholder:text-muted focus:outline-hidden"
               />
             </div>
 
-            <div className="flex items-center gap-2">
-              <Filter size={15} className="text-muted" />
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <Filter size={15} className="text-muted shrink-0" />
               <select
                 value={selectedClass}
                 onChange={(e) => setSelectedClass(e.target.value)}
-                className="rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:border-primary focus:outline-hidden"
+                className="w-full sm:w-auto rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:border-primary focus:outline-hidden"
               >
                 <option value="all">All Classes</option>
                 {classes.map((cls) => (
@@ -500,7 +500,7 @@ export default function StudentsManagementPage() {
 
         {/* Modal: Enroll Student with Real Face Biometrics */}
         {isAddModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
             <div className="w-full max-w-xl rounded-2xl bg-surface p-6 shadow-2xl border border-border my-6">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
