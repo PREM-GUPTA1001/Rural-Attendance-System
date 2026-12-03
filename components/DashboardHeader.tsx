@@ -80,7 +80,6 @@ export default function DashboardHeader() {
     : t.welcomeAdmin;
 
   return (
-<<<<<<< HEAD
     // 4. OUTER HEADER CONTAINER (Responsive Layout)
     // Mobile par items upar-niche (flex-col) rahenge, aur small screen (sm:) ya usse badi screen par
     // ek line mein (sm:flex-row) left aur right side mein (justify-between) set ho jayenge.
@@ -128,7 +127,6 @@ export default function DashboardHeader() {
 
       </div>
     </header>
-=======
     <>
       <header className="mb-6 lg:mb-8 flex flex-col justify-between gap-3 sm:gap-4 border-b border-border pb-4 sm:pb-5 sm:flex-row sm:items-center">
         <div>
@@ -313,6 +311,5 @@ export default function DashboardHeader() {
         </div>
       )}
     </>
->>>>>>> upstream/main
   );
 }
