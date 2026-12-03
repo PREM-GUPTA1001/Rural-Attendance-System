@@ -20,15 +20,15 @@ export default function StatCard({
 }: StatCardProps) {
   return (
     <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
-      <div className="flex items-center justify-between">
-        <div>
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
           <p className="text-sm font-medium text-muted">{title}</p>
           <h3 className="mt-2 text-3xl font-bold text-foreground">
             {value}
           </h3>
         </div>
 
-        <div className={`rounded-xl p-3 ${bgColor}`}>
+        <div className={`shrink-0 rounded-xl p-3 ${bgColor}`}>
           <Icon size={25} className={color} />
         </div>
       </div>
